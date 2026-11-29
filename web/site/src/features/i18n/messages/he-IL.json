@@ -4,14 +4,14 @@
       "login": {
         "back": "חזרה לדף הבית",
         "title": "שלום, אוהבי חיות המחמד",
-        "subtitle": "היכנסו באמצעות החשבונות הקיימים שלכם או הדוא״ל כדי לגשת לכל התכונות של JustPets.",
+        "subtitle": "היכנסו באמצעות החשבונות הקיימים שלכם או האימייל כדי לגשת לכל התכונות של JustPets.",
         "link": "למה אנחנו לא משתמשים בסיסמאות?",
         "last-used": "בשימוש לאחרונה",
         "sign-in-with": {
-          "google": "כניסה עם Google",
-          "apple": "כניסה עם Apple",
-          "facebook": "כניסה עם Facebook",
-          "passkey": "כניסה עם Passkey"
+          "google": "כניסה באמצעות Google",
+          "apple": "כניסה באמצעות Apple",
+          "facebook": "כניסה באמצעות Facebook",
+          "passkey": "כניסה באמצעות Passkey"
         },
         "errors": {
           "social-auth": "הכניסה עם {provider} נכשלה. נסו שוב."

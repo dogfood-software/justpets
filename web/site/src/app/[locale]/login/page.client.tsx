@@ -82,11 +82,7 @@ export function LoginClientPage() {
             <Icon icon={faGoogle} invertRTL={false} className="text-black" />
             {t('sign-in-with.google')}
           </Button>
-          {lastMethod === 'google' && (
-            <Badge color="accent" className="px-2" size="sm" suppressHydrationWarning>
-              {t('last-used')}
-            </Badge>
-          )}
+          {lastMethod === 'google' && <LastUsedBadge />}
         </Badge.Anchor>
 
         <Badge.Anchor>
@@ -101,11 +97,7 @@ export function LoginClientPage() {
             <Icon icon={faApple} invertRTL={false} />
             {t('sign-in-with.apple')}
           </Button>
-          {lastMethod === 'apple' && (
-            <Badge color="accent" className="px-2" size="sm" suppressHydrationWarning>
-              {t('last-used')}
-            </Badge>
-          )}
+          {lastMethod === 'apple' && <LastUsedBadge />}
         </Badge.Anchor>
         <Badge.Anchor>
           <Button
@@ -119,11 +111,7 @@ export function LoginClientPage() {
             <Icon icon={faFacebook} invertRTL={false} />
             {t('sign-in-with.facebook')}
           </Button>
-          {lastMethod === 'facebook' && (
-            <Badge color="accent" className="px-2" size="sm" suppressHydrationWarning>
-              {t('last-used')}
-            </Badge>
-          )}
+          {lastMethod === 'facebook' && <LastUsedBadge />}
         </Badge.Anchor>
         <Badge.Anchor>
           <Button
@@ -136,13 +124,18 @@ export function LoginClientPage() {
             <Icon icon={faUserKey} />
             {t('sign-in-with.passkey')}
           </Button>
-          {lastMethod === 'passkey' && (
-            <Badge color="accent" className="px-2" size="sm" suppressHydrationWarning>
-              {t('last-used')}
-            </Badge>
-          )}
+          {lastMethod === 'passkey' && <LastUsedBadge />}
         </Badge.Anchor>
       </div>
     </>
+  )
+}
+
+function LastUsedBadge() {
+  const t = useTranslations('site.pages.login')
+  return (
+    <Badge color="default" className="px-1" size="sm" suppressHydrationWarning>
+      {t('last-used')}
+    </Badge>
   )
 }
