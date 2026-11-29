@@ -150,7 +150,7 @@ export function createAuth(db: Database) {
       updateAge: 60 * 60 * 24 * 1, // Keep the session alive every day they sign in
     },
     socialProviders: {
-      // // required on iOS. Also in line with our goal of "sign in with your device"
+      // required on iOS. Also in line with our goal of "sign in with your device"
       apple: async () => ({
         // appBundleIdentifier: env.APPLE_BUNDLE_IDENTIFIER,
         clientId: env.APPLE_CLIENT_ID,
@@ -167,13 +167,16 @@ export function createAuth(db: Database) {
           privateKey: env.APPLE_PRIVATE_KEY,
         }),
       }),
-      // // Android — refresh Google avatar URL on each sign-in so we can re-cache.
+      // Android
       google: {
-        // prompt: "select_account", // Lets make sure they are always sure or can switch accounts
         clientId: [env.GOOGLE_CLIENT_ID], // TODO: add ios/android client ids,
         clientSecret: env.GOOGLE_CLIENT_SECRET,
         // Prevent potential google signup spam
         requireEmailVerification: true,
+
+        // Always get refresh tokens
+        accessType: 'offline',
+        prompt: 'select_account consent',
       },
       // Facebook - When we advertize to pet parents on forums there should be a 1 click sign in
       facebook: {

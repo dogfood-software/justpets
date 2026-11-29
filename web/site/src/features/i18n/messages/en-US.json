@@ -6,6 +6,7 @@
         "title": "Welcome Pet Lovers",
         "subtitle": "Use your existing accounts or e-mail to access all the JustPets features.",
         "link": "Why we don't use Passwords?",
+        "last-used": "Last Used",
         "sign-in-with": {
           "google": "Sign in with Google",
           "apple": "Sign in with Apple",

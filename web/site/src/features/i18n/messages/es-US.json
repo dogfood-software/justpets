@@ -6,6 +6,7 @@
         "title": "Bienvenidos, amantes de las mascotas",
         "subtitle": "Usa tus cuentas existentes o tu correo electrónico para acceder a todas las funciones de JustPets.",
         "link": "¿Por qué no usamos contraseñas?",
+        "last-used": "último uso",
         "sign-in-with": {
           "google": "Iniciar sesión con Google",
           "apple": "Iniciar sesión con Apple",
