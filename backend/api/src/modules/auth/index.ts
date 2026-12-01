@@ -1,5 +1,5 @@
 import Elysia from 'elysia'
-import { auth } from '@backend/api/services/auth'
+import { auth } from '@backend/api/services/auth/index'
 
 export const authPaths = new Elysia({ prefix: '/auth' }).all(
   '/*',

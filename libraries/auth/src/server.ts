@@ -1,40 +1,35 @@
-import { log } from 'evlog'
-// Core
-import type { Logger } from 'better-auth'
-import { drizzleAdapter } from 'better-auth/adapters/drizzle'
-import { betterAuth } from 'better-auth/minimal' // don't bother with Keysley
-// Plugins
 import { apiKey } from '@better-auth/api-key'
 import { expo } from '@better-auth/expo'
 import { i18n, locales, type TranslationDictionary } from '@better-auth/i18n'
 import { passkey } from '@better-auth/passkey'
-import {
-  // type DefaultOrganizationPlugin,
-  admin,
-  // emailOTP,
-  jwt,
-  lastLoginMethod,
-  oAuthProxy,
-  openAPI,
-  organization,
-} from 'better-auth/plugins'
-// Internal
 import { LOCALE_COOKIE, type Locale } from '@libraries/i18n'
-import type { Database } from '@backend/db'
-import * as schema from '@backend/db/schema/auth'
-import { env } from '@backend/api/services/env'
-import { additionalFields } from './additional-fields'
-// import { generateAppleClientSecret } from "./lib/apple";
-import { he } from '../translations/he'
-import { bunRedisStorage } from './secondary-storage'
-import { redis } from '@backend/api/services/redis'
-import { generateAppleClientSecret } from './apple'
+import type { Logger, SecondaryStorage } from 'better-auth'
+import { drizzleAdapter, type DB } from '@better-auth/drizzle-adapter/relations-v2'
+import { betterAuth } from 'better-auth/minimal'
+import { admin, jwt, lastLoginMethod, oAuthProxy, openAPI, organization } from 'better-auth/plugins'
+import { additionalFields } from './lib/additional-fields'
+import { generateAppleClientSecret } from './lib/apple'
+import { he } from './translations/he'
 
-const logger: Logger = {
-  level: 'warn',
-  log: (level, message, ...args) => {
-    log[level]({ args, message })
-  },
+type ENV = {
+  NODE_ENV: 'development' | 'production' | string
+
+  BETTER_AUTH_URL: string
+  BETTER_AUTH_SECRET: string
+
+  APPLE_CLIENT_ID: string
+  APPLE_KEY_ID: string
+  APPLE_TEAM_ID: string
+  APPLE_PRIVATE_KEY: string
+
+  GOOGLE_CLIENT_ID: string
+  GOOGLE_CLIENT_SECRET: string
+
+  FACEBOOK_CLIENT_ID: string
+  FACEBOOK_CLIENT_SECRET: string
+
+  OAUTH_PROXY_URL: string
+  OAUTH_PROXY_SECRET: string
 }
 
 const translations = {
@@ -43,22 +38,14 @@ const translations = {
   'he-IL': he,
 } satisfies Record<Locale, TranslationDictionary>
 
-// Keep plugin types as references to their factories in generated declarations.
-// Inferring the array expands every plugin's endpoints into the options type.
-// type AuthPlugins = [
-//   ReturnType<typeof passkey>,
-//   ReturnType<typeof admin>,
-//   DefaultOrganizationPlugin<{}>,
-//   ReturnType<typeof apiKey>,
-//   ReturnType<typeof oAuthProxy>,
-//   ReturnType<typeof jwt>,
-//   ReturnType<typeof lastLoginMethod>,
-//   ReturnType<typeof expo>,
-//   ReturnType<typeof i18n>,
-//   ReturnType<typeof openAPI>,
-// ];
+type AuthOptions = {
+  db: DB
+  secondaryStorage: SecondaryStorage
+  logger: Logger
+  env: ENV
+}
 
-export function createAuth(db: Database) {
+export function createAuth({ db, secondaryStorage, env, logger }: AuthOptions) {
   return betterAuth({
     appName: 'justpets',
     // Deployed URL, used for things like callbacks
@@ -76,12 +63,13 @@ export function createAuth(db: Database) {
     // We store users in Postgres / NeonDB
     database: drizzleAdapter(db, {
       provider: 'pg',
-      schema,
+      schemaName: 'auth',
+      // schema,
     }),
 
     // In Production our Redis instance is much closer as its deployed in Railway
     // We use it for session lookups and rate limits
-    secondaryStorage: bunRedisStorage({ client: redis }),
+    secondaryStorage,
 
     account: {
       accountLinking: {
@@ -144,7 +132,7 @@ export function createAuth(db: Database) {
       },
       // Store all sessions in the database as an audit log
       storeSessionInDatabase: true,
-      preserveSessionInDatabase: true,
+      preserveSessionInDatabase: false,
       // 30 day login that refreshes daily
       expiresIn: 60 * 60 * 24 * 30, // Staff should use it daily, this 30 days is mostly for parents.
       updateAge: 60 * 60 * 24 * 1, // Keep the session alive every day they sign in
@@ -276,3 +264,5 @@ export function createAuth(db: Database) {
     ],
   })
 }
+
+export type { Logger, SecondaryStorage }

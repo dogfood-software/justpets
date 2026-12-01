@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import openapi from '@elysia/openapi'
 import { env } from '@backend/api/services/env'
 import Elysia from 'elysia'
 import z from 'zod'
 import { VERSION } from '@backend/api/utils/constants'
-import { OpenAPI } from '@backend/api/modules/auth/lib/openapi'
+import { OpenAPI } from '@backend/api/services/auth/openapi'
 
 export const tags = {
   Health: 'Validation endpoints to make sure the service is alive.',

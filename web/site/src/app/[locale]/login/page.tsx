@@ -7,39 +7,45 @@ import { Link } from '@/features/i18n/navigation'
 import { Icon } from '@web/ui'
 import { faArrowLeft, faCopyright, faGlobe } from '@web/ui/icons/solid'
 import { nativeName } from '@libraries/i18n'
-import { Suspense } from 'react'
+import React, { Suspense } from 'react'
+
+export const instant = false
 
 export default function LoginPage() {
   const t = useTranslations('site.pages.login')
   const locale = useLocale()
 
   return (
-    <main className="flex flex-row-reverse h-screen gap-4 dark:bg-gray-900">
+    <main className="flex flex-row-reverse h-screen gap-4">
       <section
         id="form"
         className="flex flex-col items-center-safe w-full justify-center-safe gap-2 lg:w-2/3 p-8"
       >
-        <div className="max-w-130 flex flex-col justify-center-safe gap-4 grow">
-          <Link
-            href="/"
-            className="font-italic hover:underline focus-visible:outline font-semibold"
-          >
-            <Icon icon={faArrowLeft} /> {t('back')}
-          </Link>
-          <h1 className="text-4xl font-bold">{t('title')}</h1>
-          <p>
-            {t('subtitle') + ' '}
-            <Link
-              href={'/blog/why-we-have-no-passwords'}
-              className="font-italic hover:underline focus-visible:outline font-semibold"
-            >
-              {t('link')}
-            </Link>
-          </p>
-          <Suspense>
-            <LoginClientPage />
-          </Suspense>
-        </div>
+        <Suspense fallback={null}>
+          <div className="flex grow items-center justify-center">
+            <div className="max-w-118 flex flex-col gap-4 bg-white dark:bg-gray-800 p-8 rounded-xl">
+              <Link
+                href="/"
+                className="font-italic hover:underline focus-visible:outline font-semibold"
+              >
+                <Icon icon={faArrowLeft} invertRTL /> {t('back')}
+              </Link>
+              <h1 className="text-4xl font-bold">{t('title')}</h1>
+              <p>
+                {t('subtitle')}{' '}
+                <PageLink href="/blog/why-we-have-no-passwords">{t('link')}</PageLink>
+              </p>
+              <LoginClientPage />
+              <hr className="grow border-gray-400" />
+              <p className="text-sm text-muted">
+                {t.rich('terms', {
+                  terms: (chunks) => <PageLink href="/legal/terms">{chunks}</PageLink>,
+                  privacy: (chunks) => <PageLink href="/legal/privacy">{chunks}</PageLink>,
+                })}
+              </p>
+            </div>
+          </div>
+        </Suspense>
         <footer className="flex justify-between w-full text-sm">
           <span>
             <Icon icon={faCopyright} /> Dogfood Software LLC
@@ -72,5 +78,13 @@ export default function LoginPage() {
         </div>
       </section>
     </main>
+  )
+}
+
+function PageLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link className="font-italic hover:underline focus-visible:outline font-semibold" href={href}>
+      {children}
+    </Link>
   )
 }

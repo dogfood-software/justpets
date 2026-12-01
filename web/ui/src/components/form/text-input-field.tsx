@@ -46,7 +46,7 @@ export function TextInputField({
       value={field.state.value}
       {...props}
     >
-      <Label>{label}</Label>
+      {label && <Label>{label}</Label>}
       <InputGroup>
         {!!prefix && <InputGroup.Prefix>{prefix}</InputGroup.Prefix>}
         <InputGroup.Input

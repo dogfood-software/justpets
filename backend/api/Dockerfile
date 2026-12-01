@@ -7,11 +7,8 @@ RUN apk add --no-cache nodejs npm \
 
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY backend/api/package.json ./backend/api/package.json
-COPY backend/db/package.json ./backend/db/package.json
-COPY libraries/attributes/package.json ./libraries/attributes/package.json
-COPY libraries/i18n/package.json ./libraries/i18n/package.json
+COPY .npmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY --parents ./**/package.json ./
 
 RUN pnpm --filter @backend/api... install --frozen-lockfile --ignore-scripts --trust-lockfile
 
@@ -19,8 +16,7 @@ COPY tsconfig.base.json ./
 COPY backend/api/tsconfig.json ./backend/api/tsconfig.json
 COPY backend/api/src/ ./backend/api/src/
 COPY backend/db/src/ ./backend/db/src/
-COPY libraries/attributes/src/ ./libraries/attributes/src/
-COPY libraries/i18n/src/ ./libraries/i18n/src/
+COPY ./libraries/ ./libraries/
 
 RUN pnpm --filter @backend/api build \
     && pnpm --filter @backend/db build:migrations

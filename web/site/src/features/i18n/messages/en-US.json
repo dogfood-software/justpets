@@ -4,9 +4,10 @@
       "login": {
         "back": "Back to homepage",
         "title": "Welcome Pet Lovers",
-        "subtitle": "Use your existing accounts or e-mail to access all the JustPets features.",
+        "subtitle": "Please use your existing accounts or e-mail to access the JustPets platform.",
         "link": "Why we don't use Passwords?",
         "last-used": "Last Used",
+        "terms": "Using JustPets is subject to our <terms>Terms</terms> and <privacy>Privacy Policy</privacy>",
         "sign-in-with": {
           "google": "Sign in with Google",
           "apple": "Sign in with Apple",

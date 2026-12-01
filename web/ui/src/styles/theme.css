@@ -1,0 +1,55 @@
+/*
+ * HeroUI Pro Theme
+ * Add this to your globals.css after importing @heroui/styles
+ * Only includes variables customized from the selected theme
+ * @see https://heroui.com/docs/react/getting-started/theming
+ */
+
+/*
+ * Font: Sn Pro
+ * Load this font in your app:
+ * <link href="https://cdn.jsdelivr.net/npm/@fontsource/sn-pro/index.css" rel="stylesheet" />
+ */
+:root,
+.light,
+.default,
+[data-theme='light'],
+[data-theme='default'],
+.dark,
+[data-theme='dark'] {
+  /* Border Radius */
+  --radius: 0.75rem;
+  --field-radius: 1rem;
+
+  /* Font */
+  --font-sans: 'Sn Pro Variable', 'Fredoka Variable', sans-serif;
+  --font-heading: 'Sn Pro Variable', 'Fredoka Variable', sans-serif;
+}
+
+:root,
+.light,
+.default,
+[data-theme='light'],
+[data-theme='default'] {
+  /* Theme Colors */
+  --accent: oklch(53.38% 0.2504 301.37);
+  --success: oklch(73.29% 0.1935 156.52);
+  --warning: oklch(78.19% 0.1585 78.04);
+  --danger: oklch(65.32% 0.2328 31.45);
+}
+
+.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+  /* Theme Colors */
+  --accent: oklch(53.38% 0.2504 301.37);
+  --success: oklch(73.29% 0.1935 156.52);
+  --warning: oklch(82.03% 0.1388 82.05);
+  --danger: oklch(59.4% 0.1967 30.34);
+}
+
+@layer base {
+  :where(h1, h2, h3, h4, h5, h6, [role='heading']) {
+    font-family: var(--font-heading, var(--font-sans, sans-serif));
+  }
+}

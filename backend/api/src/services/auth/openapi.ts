@@ -1,4 +1,5 @@
-import { auth } from '@backend/api/services/auth'
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { auth } from './index'
 
 let _schema: ReturnType<typeof auth.api.generateOpenAPISchema>
 const getSchema = async () => (_schema ??= auth.api.generateOpenAPISchema())

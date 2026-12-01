@@ -7,7 +7,7 @@ config.autoAddCss = false
 
 export function Icon({
   className,
-  invertRTL = true,
+  invertRTL,
   ...props
 }: FontAwesomeIconProps & { invertRTL?: boolean }) {
   return <FontAwesomeIcon className={cn(invertRTL && 'rtl:rotate-y-180', className)} {...props} />

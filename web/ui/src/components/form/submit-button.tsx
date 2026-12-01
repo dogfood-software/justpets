@@ -7,8 +7,11 @@ import { useFormContext } from './context'
 export function SubmitButton({
   label,
   icon,
+  iconInvertRTL,
   ...props
-}: { label: string; icon?: IconProp } & React.ComponentProps<typeof Button>) {
+}: { label: React.ReactNode; icon?: IconProp; iconInvertRTL?: boolean } & React.ComponentProps<
+  typeof Button
+>) {
   const form = useFormContext()
   return (
     <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
@@ -20,7 +23,7 @@ export function SubmitButton({
           variant="primary"
           {...props}
         >
-          {!!icon && <Icon icon={icon} />}
+          {!!icon && <Icon icon={icon} invertRTL={iconInvertRTL} />}
           {label}
         </Button>
       )}

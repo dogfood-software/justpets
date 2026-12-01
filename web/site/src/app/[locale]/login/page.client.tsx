@@ -2,12 +2,16 @@
 
 import { useTranslations } from 'next-intl'
 import { Button, Icon, toast, Badge } from '@web/ui'
-import { faApple, faFacebook, faGoogle } from '@web/ui/icons/brands'
+import { faApple, faFacebook } from '@web/ui/icons/brands'
 import { faUserKey } from '@web/ui/icons/solid'
 import { authClient } from '@/features/auth/client'
 import { useRedirect } from '@/hooks/use-redirect'
 import { useEffect, useState } from 'react'
 import { useRouter } from '@/features/i18n/navigation'
+import { useForm } from '@web/ui/hooks/use-form'
+import { useAutoAnimate } from '@formkit/auto-animate/react'
+
+import GoogleIcon from '@public/logos/google.svg'
 
 export function LoginClientPage() {
   const t = useTranslations('site.pages.login')
@@ -15,6 +19,11 @@ export function LoginClientPage() {
   const router = useRouter()
   const [pending, setPending] = useState<'apple' | 'google' | 'facebook' | 'passkey' | null>(null)
   const [lastMethod, setLastMethod] = useState<string | null>(null)
+  const [animationParent] = useAutoAnimate()
+
+  const form = useForm({
+    defaultValues: { email: '' },
+  })
 
   useEffect(() => {
     // This is to handle hydration
@@ -68,8 +77,8 @@ export function LoginClientPage() {
   }
 
   return (
-    <>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <section className="contents" ref={animationParent}>
+      <div className="grid grid-cols-2 gap-4">
         <Badge.Anchor>
           <Button
             fullWidth
@@ -77,10 +86,10 @@ export function LoginClientPage() {
             variant="outline"
             size="lg"
             isPending={pending === 'google'}
-            className="bg-white border-black text-black grow hover:scale-105 transition-all flex-wrap min-h-11 h-auto"
+            className="bg-white border-black text-black grow transition-all flex-wrap min-h-11 h-auto"
           >
-            <Icon icon={faGoogle} invertRTL={false} className="text-black" />
-            {t('sign-in-with.google')}
+            <GoogleIcon className="h-4" />
+            {'Google'}
           </Button>
           {lastMethod === 'google' && <LastUsedBadge />}
         </Badge.Anchor>
@@ -92,10 +101,10 @@ export function LoginClientPage() {
             onPress={() => signInWithSocial('apple')}
             size="lg"
             isPending={pending === 'apple'}
-            className="bg-black text-white grow hover:scale-105 transition-all flex-wrap min-h-11 h-auto"
+            className="bg-black text-white grow transition-all flex-wrap min-h-11 h-auto"
           >
-            <Icon icon={faApple} invertRTL={false} />
-            {t('sign-in-with.apple')}
+            <Icon icon={faApple} />
+            {'Apple'}
           </Button>
           {lastMethod === 'apple' && <LastUsedBadge />}
         </Badge.Anchor>
@@ -106,10 +115,10 @@ export function LoginClientPage() {
             onPress={() => signInWithSocial('facebook')}
             size="lg"
             isPending={pending === 'facebook'}
-            className="bg-[#1877F2] text-white grow hover:scale-105 transition-all flex-wrap min-h-11 h-auto"
+            className="bg-[#1877F2] text-white grow transition-all flex-wrap min-h-11 h-auto"
           >
-            <Icon icon={faFacebook} invertRTL={false} />
-            {t('sign-in-with.facebook')}
+            <Icon icon={faFacebook} />
+            {'Facebook'}
           </Button>
           {lastMethod === 'facebook' && <LastUsedBadge />}
         </Badge.Anchor>
@@ -119,15 +128,40 @@ export function LoginClientPage() {
             size="lg"
             onPress={signInWithPasskey}
             isPending={pending === 'passkey'}
-            className="grow hover:scale-105 transition-all flex-wrap min-h-11 h-auto"
+            className="grow transition-all flex-wrap min-h-11 h-auto"
           >
             <Icon icon={faUserKey} />
-            {t('sign-in-with.passkey')}
+            {'Passkey'}
           </Button>
           {lastMethod === 'passkey' && <LastUsedBadge />}
         </Badge.Anchor>
       </div>
-    </>
+      {/* <div className="flex gap-4 items-center">
+        <hr className="grow dark:border-white/60 border-black" />
+        <span>or</span>
+        <hr className="grow dark:border-white/60 border-black" />
+      </div> */}
+
+      {/* <form.AppForm>
+        <div className="flex items-end gap-4">
+          <form.AppField name="email">
+            {(field) => (
+              <field.TextInputField
+                autoComplete="email"
+                autoFocus
+                fullWidth
+                isRequired
+                label={'Enter your e-mail to get a login code'}
+                placeholder={'my@email.com'}
+                prefix={<Icon icon={faAt} />}
+                variant="secondary"
+              />
+            )}
+          </form.AppField>
+          <form.SubmitButton label={'Send Code'} icon={faSend} iconInvertRTL />
+        </div>
+      </form.AppForm> */}
+    </section>
   )
 }
 

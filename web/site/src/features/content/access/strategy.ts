@@ -44,16 +44,8 @@ export const betterAuthStrategy: AuthStrategy = {
 
 // Cache this per request
 const getBetterAuthSession = cache(async function getBetterAuthSession(): Promise<Session | null> {
-  const [headers, cookies] = await Promise.all([getHeaders(), getCookies()])
+  const [headers] = await Promise.all([getHeaders(), getCookies()])
   const baseUrl = env.API_SERVER_URL
-
-  // Skip the network hop when we don't need it
-  // if (
-  //   !cookies.has('__Secure-justpets.session_token') && // browser cookie present
-  //   !headers.has('Authorization') // API Key/OAuth Token (MCP & Rest API)
-  // ) {
-  //   return null
-  // }
 
   // call the API over the local network which pulls the session from Redis/PostGres
   const response = await fetch(`${baseUrl}/api/auth/get-session`, {
@@ -77,7 +69,7 @@ const getBetterAuthSession = cache(async function getBetterAuthSession(): Promis
     return null
   }
 
-  // TODO: forward any cookies along
+  // TODO: forward any response cookies along
 
   // quick shape validation
   if (

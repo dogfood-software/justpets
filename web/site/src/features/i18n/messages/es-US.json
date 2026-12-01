@@ -3,10 +3,11 @@
     "pages": {
       "login": {
         "back": "Volver a la página de inicio",
-        "title": "Bienvenidos, amantes de las mascotas",
-        "subtitle": "Usa tus cuentas existentes o tu correo electrónico para acceder a todas las funciones de JustPets.",
+        "title": "Bienvenidos",
+        "subtitle": "Por favor, usa tus cuentas existentes o tu correo electrónico para acceder a la plataforma JustPets.",
         "link": "¿Por qué no usamos contraseñas?",
         "last-used": "último uso",
+        "terms": "El uso de JustPets está sujeto a nuestros <terms>Términos</terms> y a nuestra <privacy>Política de privacidad</privacy>",
         "sign-in-with": {
           "google": "Iniciar sesión con Google",
           "apple": "Iniciar sesión con Apple",

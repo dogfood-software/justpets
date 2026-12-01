@@ -1,0 +1,37 @@
+{
+  "name": "@libraries/auth",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared server and web authentication",
+  "type": "module",
+  "exports": {
+    "./server": {
+      "default": "./src/server.ts"
+    },
+    "./web": {
+      "default": "./src/web.ts"
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --ignore-path ../../.prettierignore --write .",
+    "format:check": "prettier --ignore-path ../../.prettierignore --check ."
+  },
+  "dependencies": {
+    "@better-auth/api-key": "^1.7.29",
+    "@better-auth/core": "^1.7.29",
+    "@better-auth/drizzle-adapter": "^1.7.29",
+    "@better-auth/expo": "catalog:",
+    "@better-auth/i18n": "^1.7.29",
+    "@better-auth/passkey": "^1.7.29",
+    "@libraries/i18n": "workspace:*",
+    "better-auth": "catalog:",
+    "jose": "^6.2.18"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.1"
+  }
+}

@@ -3,7 +3,7 @@
  *
  * MIT Licensed on GitHub
  */
-import type { SecondaryStorage } from '@better-auth/core/db'
+// import type { SecondaryStorage } from '@better-auth/core/db'
 
 export interface BunRedisStorageConfig {
   /**
@@ -182,8 +182,9 @@ export function bunRedisStorage({ client, keyPrefix = 'better-auth:' }: BunRedis
       // least one key and an empty store never issues an invalid zero-arg DEL.
       for await (const batch of scanBatches()) await client.del(...batch)
     },
-  } satisfies SecondaryStorage & {
-    listKeys: () => Promise<string[]>
-    clear: () => Promise<void>
   }
+  // } satisfies SecondaryStorage & {
+  //   listKeys: () => Promise<string[]>
+  //   clear: () => Promise<void>
+  // }
 }
