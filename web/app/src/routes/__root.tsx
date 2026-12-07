@@ -3,6 +3,7 @@ import { Outlet, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { UIProviders } from '@web/ui/provider'
+import { WebConsent } from '@web/ui/consent'
 
 import '../styles.css'
 
@@ -20,7 +21,9 @@ function RootComponent() {
     <>
       <I18nProvider locale={locale}>
         <UIProviders locale={locale} disableScripts>
-          <Outlet />
+          <WebConsent locale={locale} backendURL={import.meta.env.VITE_C15T_BACKEND_URL}>
+            <Outlet />
+          </WebConsent>
         </UIProviders>
         <TanStackDevtools
           config={{
