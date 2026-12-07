@@ -6,6 +6,11 @@ packages:
   - tasks/*
   - web/*
 
+# Elysia and Vercel's current stable integrations use SDK 2, whose peers exclude API 1.10.
+# Remove this pin when both integrations support SDK 3.
+overrides:
+  '@opentelemetry/api': 1.9.0
+
 # Next.js plugins pass lint with ESLint 10; remove these allowances when their peers support it.
 peerDependencyRules:
   allowedVersions:
