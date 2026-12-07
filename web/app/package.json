@@ -17,29 +17,29 @@
     "format:check": "prettier --ignore-path ../../.prettierignore --check ."
   },
   "dependencies": {
-    "@formatjs/intl-localematcher": "^0.10.1",
+    "@formatjs/intl-localematcher": "^0.10.4",
     "@libraries/i18n": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-router-devtools": "1.167.4",
     "@web/ui": "workspace:*",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "tailwindcss": "^4.3.5",
     "use-intl": "^4.15.1"
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
     "@tanstack/devtools-vite": "0.8.7",
-    "@tanstack/router-cli": "^1.168.0",
+    "@tanstack/router-cli": "^1.168.2",
     "@tanstack/router-plugin": "1.169.0",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.1",
     "oxc-transform-react": "^0.158.0",
     "typescript": "^6.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   }
 }

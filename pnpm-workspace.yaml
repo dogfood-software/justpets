@@ -6,6 +6,13 @@ packages:
   - tasks/*
   - web/*
 
+# Next.js plugins pass lint with ESLint 10; remove these allowances when their peers support it.
+peerDependencyRules:
+  allowedVersions:
+    'eslint-plugin-import@2.32.0>eslint': ^10.0.0
+    'eslint-plugin-jsx-a11y@6.10.2>eslint': ^10.0.0
+    'eslint-plugin-react@7.37.5>eslint': ^10.0.0
+
 allowBuilds:
   cpu-features: false
   ssh2: false
@@ -24,6 +31,10 @@ catalogs:
     '@tanstack/react-form': ^1.33.6
     tailwindcss: ^4.3.5
     drizzle-orm: 1.0.0-rc.5
+    '@types/react': 19.3.3
+    '@types/react-dom': 19.3.0
+    react: 19.3.1
+    react-dom: 19.3.1
 
 minimumReleaseAgeExclude:
   - '@better-auth/core@1.7.13 || 1.7.15 || 1.7.18 || 1.7.29'

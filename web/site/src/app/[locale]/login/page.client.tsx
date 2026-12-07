@@ -21,7 +21,7 @@ export function LoginClientPage() {
   const [lastMethod, setLastMethod] = useState<string | null>(null)
   const [animationParent] = useAutoAnimate()
 
-  const form = useForm({
+  const _form = useForm({
     defaultValues: { email: '' },
   })
 
