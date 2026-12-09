@@ -2,11 +2,11 @@
 
 import type { Locale } from '@libraries/i18n'
 import { RouterProvider, UIProviders } from '@web/ui/provider'
+import { WebConsent } from '@web/ui/consent'
 import type { Route } from 'next'
 import { useRouter } from 'next/navigation'
 import { NextIntlClientProvider, type Timezone } from 'next-intl'
 import type React from 'react'
-// import ConsentManagerClient from "@/features/consent/provider";
 import { useClientTimeZone } from '@/features/i18n/hooks/use-client-timezone'
 import { getPathname } from '@/features/i18n/navigation'
 
@@ -37,8 +37,9 @@ export function ClientProviders({
         useHref={toPath}
       >
         <UIProviders locale={locale}>
-          {children}
-          {/* <ConsentManagerClient>{children}</ConsentManagerClient> */}
+          <WebConsent locale={locale} backendURL={process.env.NEXT_PUBLIC_C15T_BACKEND_URL}>
+            {children}
+          </WebConsent>
         </UIProviders>
       </RouterProvider>
     </NextIntlClientProvider>

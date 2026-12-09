@@ -9,6 +9,7 @@
     "./fonts.css": "./src/fonts.css",
     "./globals.css": "./src/globals.css",
     "./provider": "./src/components/provider.tsx",
+    "./consent": "./src/components/consent.tsx",
     "./utils/*": "./src/utils/*.ts",
     "./icons/*": [
       "./src/icons/*.tsx",
@@ -30,6 +31,7 @@
     "format:check": "prettier --ignore-path ../../.prettierignore --check ."
   },
   "dependencies": {
+    "@c15t/react": "3.3.0",
     "@fontsource-variable/fredoka": "^5.3.0",
     "@fontsource-variable/sn-pro": "^5.3.0",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",

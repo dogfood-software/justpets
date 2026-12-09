@@ -35,6 +35,9 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
+      - name: Configure Font Awesome authentication
+        run: pnpm config set '//npm.fontawesome.com/:_authToken' '${FONTAWESOME_PACKAGE_TOKEN}'
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 

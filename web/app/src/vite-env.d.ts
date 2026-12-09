@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
+  readonly VITE_C15T_BACKEND_URL?: string
   // API Configuration
   readonly VITE_API_URL: string
   // readonly VITE_API_VERSION: string
