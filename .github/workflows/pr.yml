@@ -11,6 +11,8 @@ jobs:
   commitlint:
     name: 🏷️ Title
     runs-on: ubuntu-latest
+    env:
+      FONTAWESOME_PACKAGE_TOKEN: ${{ secrets.FONTAWESOME_PACKAGE_TOKEN }}
     steps:
       - name: ⬇️ Checkout
         uses: actions/checkout@v6
@@ -19,6 +21,9 @@ jobs:
 
       - name: 🟢 Setup Node
         uses: actions/setup-node@v6
+
+      - name: Configure Font Awesome authentication
+        run: pnpm config set '//npm.fontawesome.com/:_authToken' '${FONTAWESOME_PACKAGE_TOKEN}'
 
       - name: 🔨 Install root dependencies
         run: pnpm install --filter justpets --frozen-lockfile
