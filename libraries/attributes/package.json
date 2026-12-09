@@ -16,10 +16,10 @@
     "format:check": "prettier --ignore-path ../../.prettierignore --check ."
   },
   "dependencies": {
-    "@opentelemetry/resources": "^3.1.0"
+    "@opentelemetry/resources": "^2.12.1"
   },
   "devDependencies": {
     "@types/bun": "catalog:",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }

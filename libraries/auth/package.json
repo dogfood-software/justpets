@@ -29,9 +29,9 @@
     "@better-auth/passkey": "^1.7.29",
     "@libraries/i18n": "workspace:*",
     "better-auth": "catalog:",
-    "jose": "^6.2.18"
+    "jose": "^6.3.0"
   },
   "devDependencies": {
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
